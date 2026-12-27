@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "fixed_test_fits_verified": 22,
+  "paired_comparisons": 6,
+  "conditional_bootstrap_intervals": 30,
+  "bibliography_keys_resolved": 11,
+  "checks": [
+    "all fixed test gold labels, indices and metrics",
+    "training set containment and unique indices",
+    "overlap removal and class-matched control invariants",
+    "input and analysis script hashes",
+    "all LaTeX citations resolve"
+  ]
+}

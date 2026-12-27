@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "source_archive_sha256": "038de06a26bae570bebb288cd519495f4b2e86ebad3f90c48f1705022753c7b8",
+  "audit_script_sha256": "fc0f3b7a036a8ddb71f34e48281b1c182b272f850c90b7fb2b0ab32b3e8bbcfa",
+  "records": [
+    {
+      "seed": 17,
+      "model": "bilstm",
+      "epoch_cap": 5,
+      "selected_epoch": 5,
+      "selected_at_cap": true,
+      "logged_epoch_count": 5,
+      "source_member": "publication/grouped_model_runs/completed_bilstm_seed_17.json"
+    },
+    {
+      "seed": 17,
+      "model": "mbert",
+      "epoch_cap": 3,
+      "selected_epoch": 1,
+      "selected_at_cap": false,
+      "logged_epoch_count": null,
+      "source_member": "publication/grouped_model_runs/completed_mbert_seed_17.json"
+    },
+    {
+      "seed": 42,
+      "model": "bilstm",
+      "epoch_cap": 5,
+      "selected_epoch": 3,
+      "selected_at_cap": false,
+      "logged_epoch_count": 5,
+      "source_member": "publication/grouped_model_runs/completed_bilstm_seed_42.json"
+    },
+    {
+      "seed": 42,
+      "model": "mbert",
+      "epoch_cap": 3,
+      "selected_epoch": 2,
+      "selected_at_cap": false,
+      "logged_epoch_count": null,
+      "source_member": "publication/grouped_model_runs/completed_mbert_seed_42.json"
+    },
+    {
+      "seed": 123,
+      "model": "bilstm",
+      "epoch_cap": 5,
+      "selected_epoch": 4,
+      "selected_at_cap": false,
+      "logged_epoch_count": 5,
+      "source_member": "publication/grouped_model_runs/completed_bilstm_seed_123.json"
+    },
+    {
+      "seed": 123,
+      "model": "mbert",
+      "epoch_cap": 3,
+      "selected_epoch": 3,
+      "selected_at_cap": true,
+      "logged_epoch_count": null,
+      "source_member": "publication/grouped_model_runs/completed_mbert_seed_123.json"
+    },
+    {
+      "seed": 2025,
+      "model": "bilstm",
+      "epoch_cap": 5,
+      "selected_epoch": 4,
+      "selected_at_cap": false,
+      "logged_epoch_count": 5,
+      "source_member": "publication/grouped_model_runs/completed_bilstm_seed_2025.json"
+    },
+    {
+      "seed": 2025,
+      "model": "mbert",
+      "epoch_cap": 3,
+      "selected_epoch": 2,
+      "selected_at_cap": false,
+      "logged_epoch_count": null,
+      "source_member": "publication/grouped_model_runs/completed_mbert_seed_2025.json"
+    },
+    {
+      "seed": 2026,
+      "model": "bilstm",
+      "epoch_cap": 5,
+      "selected_epoch": 5,
+      "selected_at_cap": true,
+      "logged_epoch_count": 5,
+      "source_member": "publication/grouped_model_runs/completed_bilstm_seed_2026.json"
+    },
+    {
+      "seed": 2026,
+      "model": "mbert",
+      "epoch_cap": 3,
+      "selected_epoch": 2,
+      "selected_at_cap": false,
+      "logged_epoch_count": null,
+      "source_member": "publication/grouped_model_runs/completed_mbert_seed_2026.json"
+    }
+  ],
+  "selected_at_cap": {
+    "bilstm": 2,
+    "mbert": 1
+  },
+  "interpretation": "Selected-at-cap flags unresolved budget sensitivity, not proven undertraining. Earlier selection does not establish that longer training cannot help. No extended-training experiment was performed. mBERT trajectories are absent; selected epochs are archived metadata."
+}

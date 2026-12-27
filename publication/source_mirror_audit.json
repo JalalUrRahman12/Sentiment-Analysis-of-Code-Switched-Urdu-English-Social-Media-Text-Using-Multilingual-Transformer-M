@@ -1,0 +1,78 @@
+{
+  "mirror_url": "https://huggingface.co/datasets/RTT1/SentiMix",
+  "revision": "205f0391fc1f10320ec3c10708eaa27e88db04c7",
+  "source_status": "third-party mirror; organizer authenticity and dataset license unverified",
+  "mirror_rows": 20000,
+  "split_counts": {
+    "train": 14000,
+    "dev": 3000,
+    "test": 3000
+  },
+  "missing_test_labels": 0,
+  "source_sha256": {
+    "dev_3k_split_conll.txt": "e4dc583ed95e892669527b864aac01b86d990aee59d5fdc91a5e615e0f5f00a0",
+    "Hindi_test_unalbelled_conll_updated.txt": "3bfb1c33d2429db79e33a3eab0823e2c3597eada2afbbed5070468c8f4262fcd",
+    "parsed_mirror.csv": "9e302a1d5f32655af44140f214982dd981629e1ee9102fdf7d8444c1ef2c26a7",
+    "README.md": "aed9f9e83693625c634010ca797d3c1a00b19643cc394b234433381f2c9ca7ed",
+    "test_labels_hinglish.txt": "6ce8340f8c8b20e81cccb40265ebfcde00b4de0423651a0d7ebdd5a75fc884ed",
+    "train_14k_split_conll.txt": "9b1118ad0a3e46a909e0e380bfa289b8fc748f4e7fca24871129e3a22dd36b80"
+  },
+  "project_files": {
+    "code_switched_sentiment_dataset.csv": {
+      "rows": 15131,
+      "exact_match_rows": 15103,
+      "exact_match_unique": 15103,
+      "label_mismatch_matched_rows": 0,
+      "matched_rows_by_source_split": {
+        "train": 12454,
+        "dev": 2649,
+        "test": 1
+      }
+    },
+    "code_switched_sentiment_dataset_merged.csv": {
+      "rows": 18631,
+      "exact_match_rows": 15103,
+      "exact_match_unique": 15103,
+      "label_mismatch_matched_rows": 0,
+      "matched_rows_by_source_split": {
+        "train": 12454,
+        "dev": 2649,
+        "test": 1
+      },
+      "unique_clean_strings": 15141,
+      "clean_label_conflict_groups": 94,
+      "residual_clean_overlap": [
+        {
+          "seed": 17,
+          "test_n": 1542,
+          "test_clean_seen_in_train": 54,
+          "validation_clean_seen_in_train": 46
+        },
+        {
+          "seed": 42,
+          "test_n": 1542,
+          "test_clean_seen_in_train": 52,
+          "validation_clean_seen_in_train": 50
+        },
+        {
+          "seed": 123,
+          "test_n": 1542,
+          "test_clean_seen_in_train": 41,
+          "validation_clean_seen_in_train": 57
+        },
+        {
+          "seed": 2025,
+          "test_n": 1542,
+          "test_clean_seen_in_train": 39,
+          "validation_clean_seen_in_train": 44
+        },
+        {
+          "seed": 2026,
+          "test_n": 1542,
+          "test_clean_seen_in_train": 40,
+          "validation_clean_seen_in_train": 43
+        }
+      ]
+    }
+  }
+}

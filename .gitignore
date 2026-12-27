@@ -28,3 +28,14 @@ train_conll.txt
 
 # Exclude temporary MS Word files
 ~$*
+
+# Private corpus inputs and generated local training artifacts
+Assignment 3/code_switched_sentiment_dataset.csv
+Assignment 3/code_switched_sentiment_dataset_merged.csv
+publication/source_mirror/
+publication/colab_results/*.zip
+publication/colab_input.zip
+publication/grouped_model_runs/
+*.aux
+*.out
+*.blg

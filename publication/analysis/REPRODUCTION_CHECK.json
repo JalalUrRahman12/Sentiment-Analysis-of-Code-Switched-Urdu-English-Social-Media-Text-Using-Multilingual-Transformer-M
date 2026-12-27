@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "procedure": "Copied analysis code, verified prediction JSON and opaque integer group IDs into an isolated directory without the corpus; reran analysis",
+  "identical_corrected_comparisons": 6,
+  "identical_conditional_bootstrap_intervals": 30,
+  "identical_model_summary": true,
+  "scope": "Reproduces analysis of saved artifacts, not independent retraining or source authentication"
+}

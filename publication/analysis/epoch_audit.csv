@@ -1,0 +1,11 @@
+seed,model,epoch_cap,selected_epoch,selected_at_cap,logged_epoch_count,source_member
+17,bilstm,5,5,True,5.0,publication/grouped_model_runs/completed_bilstm_seed_17.json
+17,mbert,3,1,False,,publication/grouped_model_runs/completed_mbert_seed_17.json
+42,bilstm,5,3,False,5.0,publication/grouped_model_runs/completed_bilstm_seed_42.json
+42,mbert,3,2,False,,publication/grouped_model_runs/completed_mbert_seed_42.json
+123,bilstm,5,4,False,5.0,publication/grouped_model_runs/completed_bilstm_seed_123.json
+123,mbert,3,3,True,,publication/grouped_model_runs/completed_mbert_seed_123.json
+2025,bilstm,5,4,False,5.0,publication/grouped_model_runs/completed_bilstm_seed_2025.json
+2025,mbert,3,2,False,,publication/grouped_model_runs/completed_mbert_seed_2025.json
+2026,bilstm,5,5,True,5.0,publication/grouped_model_runs/completed_bilstm_seed_2026.json
+2026,mbert,3,2,False,,publication/grouped_model_runs/completed_mbert_seed_2026.json

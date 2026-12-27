@@ -1,0 +1,115 @@
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Advani et~al.(2020)Advani, Lu, and Maharjan]{advani2020c1}
+Laksh Advani, Clement Lu, and Suraj Maharjan.
+\newblock C1 at semeval-2020 task 9: Sentimix: Sentiment analysis for
+  code-mixed social media text using feature engineering.
+\newblock In \emph{Proceedings of the Fourteenth Workshop on Semantic
+  Evaluation}, pages 1227--1232. International Committee for Computational
+  Linguistics, 2020.
+\newblock \doi{10.18653/v1/2020.semeval-1.163}.
+\newblock URL \url{https://aclanthology.org/2020.semeval-1.163/}.
+
+\bibitem[Bhange and Kasliwal(2020)]{bhange2020hinglishnlp}
+Meghana Bhange and Nirant Kasliwal.
+\newblock Hinglish{NLP} at semeval-2020 task 9: Fine-tuned language models for
+  hinglish sentiment detection.
+\newblock In \emph{Proceedings of the Fourteenth Workshop on Semantic
+  Evaluation}, pages 934--939. International Committee for Computational
+  Linguistics, 2020.
+\newblock \doi{10.18653/v1/2020.semeval-1.119}.
+\newblock URL \url{https://aclanthology.org/2020.semeval-1.119/}.
+
+\bibitem[Devlin et~al.(2019)Devlin, Chang, Lee, and Toutanova]{devlin2019bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.
+\newblock {BERT}: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock In \emph{Proceedings of the 2019 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 4171--4186. Association for Computational Linguistics,
+  2019.
+\newblock \doi{10.18653/v1/N19-1423}.
+\newblock URL \url{https://aclanthology.org/N19-1423/}.
+
+\bibitem[Dror et~al.(2018)Dror, Baumer, Shlomov, and Reichart]{dror2018guide}
+Rotem Dror, Gili Baumer, Segev Shlomov, and Roi Reichart.
+\newblock The hitchhiker's guide to testing statistical significance in natural
+  language processing.
+\newblock In \emph{Proceedings of the 56th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 1383--1392.
+  Association for Computational Linguistics, 2018.
+\newblock \doi{10.18653/v1/P18-1128}.
+\newblock URL \url{https://aclanthology.org/P18-1128/}.
+
+\bibitem[Gopalan and Hopkins(2020)]{gopalan2020reed}
+Vinay Gopalan and Mark Hopkins.
+\newblock Reed at semeval-2020 task 9: Fine-tuning and bag-of-words approaches
+  to code-mixed sentiment analysis.
+\newblock In \emph{Proceedings of the Fourteenth Workshop on Semantic
+  Evaluation}, pages 1304--1309. International Committee for Computational
+  Linguistics, 2020.
+\newblock \doi{10.18653/v1/2020.semeval-1.176}.
+\newblock URL \url{https://aclanthology.org/2020.semeval-1.176/}.
+
+\bibitem[Holm(1979)]{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+\newblock URL \url{https://www.jstor.org/stable/4615733}.
+
+\bibitem[Lee et~al.(2022)Lee, Ippolito, Nystrom, Zhang, Eck, Callison-Burch,
+  and Carlini]{lee2022deduplicating}
+Katherine Lee, Daphne Ippolito, Andrew Nystrom, Chiyuan Zhang, Douglas Eck,
+  Chris Callison-Burch, and Nicholas Carlini.
+\newblock Deduplicating training data makes language models better.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 8424--8445.
+  Association for Computational Linguistics, 2022.
+\newblock \doi{10.18653/v1/2022.acl-long.577}.
+\newblock URL \url{https://aclanthology.org/2022.acl-long.577/}.
+
+\bibitem[Nadeau and Bengio(2003)]{nadeau2003inference}
+Claude Nadeau and Yoshua Bengio.
+\newblock Inference for the generalization error.
+\newblock \emph{Machine Learning}, 52:\penalty0 239--281, 2003.
+\newblock \doi{10.1023/A:1024068626366}.
+
+\bibitem[Patwa et~al.(2020)Patwa, Aguilar, Kar, Pandey, PYKL, Gamb{\"a}ck,
+  Chakraborty, Solorio, and Das]{patwa2020sentimix}
+Parth Patwa, Gustavo Aguilar, Sudipta Kar, Suraj Pandey, Srinivas PYKL,
+  Bj{\"o}rn Gamb{\"a}ck, Tanmoy Chakraborty, Thamar Solorio, and Amitava Das.
+\newblock Semeval-2020 task 9: Overview of sentiment analysis of code-mixed
+  tweets.
+\newblock In \emph{Proceedings of the Fourteenth Workshop on Semantic
+  Evaluation}, pages 774--790. International Committee for Computational
+  Linguistics, 2020.
+\newblock \doi{10.18653/v1/2020.semeval-1.100}.
+\newblock URL \url{https://aclanthology.org/2020.semeval-1.100/}.
+
+\bibitem[Pires et~al.(2019)Pires, Schlinger, and
+  Garrette]{pires2019multilingual}
+Telmo Pires, Eva Schlinger, and Dan Garrette.
+\newblock How multilingual is multilingual {BERT}?
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association
+  for Computational Linguistics}, pages 4996--5001. Association for
+  Computational Linguistics, 2019.
+\newblock \doi{10.18653/v1/P19-1493}.
+\newblock URL \url{https://aclanthology.org/P19-1493/}.
+
+\bibitem[Reimers and Gurevych(2017)]{reimers2017reporting}
+Nils Reimers and Iryna Gurevych.
+\newblock Reporting score distributions makes a difference: Performance study
+  of {LSTM}-networks for sequence tagging.
+\newblock In \emph{Proceedings of the 2017 Conference on Empirical Methods in
+  Natural Language Processing}, pages 338--348. Association for Computational
+  Linguistics, 2017.
+\newblock \doi{10.18653/v1/D17-1035}.
+\newblock URL \url{https://aclanthology.org/D17-1035/}.
+
+\end{thebibliography}

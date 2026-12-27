@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the associated preprint when using this research artifact."
+title: "Beyond Raw Deduplication: A Provenance and Evaluation Audit of a Project-Derived Hinglish Sentiment Corpus"
+type: software
+authors:
+  - family-names: "Ur Rahman"
+    given-names: "Jalal"
+    affiliation: "Independent Researcher, Pakistan"
+preferred-citation:
+  type: report
+  title: "Beyond Raw Deduplication: A Provenance and Evaluation Audit of a Project-Derived Hinglish Sentiment Corpus"
+  authors:
+    - family-names: "Ur Rahman"
+      given-names: "Jalal"
+  year: 2026
+  doi: "10.5281/zenodo.25676672"
+  notes: "Preprint; not a peer-reviewed journal publication."

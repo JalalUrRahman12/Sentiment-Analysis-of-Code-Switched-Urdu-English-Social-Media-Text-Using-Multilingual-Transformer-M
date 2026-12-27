@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,graphicx,amsmath,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+\setlength{\emergencystretch}{2em}
+\title{Beyond Raw Deduplication: A Provenance and Evaluation Audit of a Project-Derived Hinglish Sentiment Corpus}
+\author{Jalal Ur Rahman\thanks{Corresponding author: \href{mailto:jalalurrahman620@gmail.com}{\texttt{jalalurrahman620@gmail.com}}.}\\Independent Researcher, Pakistan}
+\date{Work initiated at the Department of Computer Science\\Namal University Mianwali, Pakistan}
+\begin{document}
+\maketitle
+\begin{abstract}
+Duplicate detection is necessary for evaluation integrity, but duplicate prevalence alone does not measure score inflation. We audit a university-project sentiment corpus attributed to SentiMix and compare four classifiers under common partitions. The merged file contains 18,631 rows and 15,418 unique normalized raw texts. A reconstructed random row split exposes 430 of 1,864 test inputs to training after baseline preprocessing. Raw-text deduplication alone also leaves preprocessing-equivalent inputs across partitions. Grouping identical cleaned inputs before splitting, we evaluate word and word--character logistic regression, a BiLSTM, and multilingual BERT across five seeds. Word--character logistic regression obtains the highest mean macro-F1, 0.6234, compared with 0.6141 for multilingual BERT; an exploratory dependence-corrected comparison does not establish a difference between them. Only its comparison with the BiLSTM meets the adjusted significance threshold under this approximate procedure. Checkpoint records leave training-budget sensitivity unresolved. In a fixed-test diagnostic, removing overlapping training inputs reduces word-only macro-F1 from 0.7039 to 0.6995, showing why the larger difference between evaluation protocols cannot be attributed solely to leakage. A pinned third-party mirror matches 15,103 local rows, while 315 unique texts remain unmatched. This local case study links provenance checks, preprocessing-aware partitions, and restrained interpretation of model comparisons.
+\end{abstract}
+\noindent\textbf{Keywords:} sentiment analysis; Hinglish; evaluation audit; duplicate overlap; reproducibility
+
+\section{Introduction}
+Code-mixed sentiment classification combines multilingual vocabulary, informal spelling, and short social-media contexts. SentiMix established Hindi--English and Spanish--English shared-task datasets with positive, negative, and neutral sentiment labels \citep{patwa2020sentimix}. Projects built on such resources can support useful replication studies, but data transformations and split histories may not survive successive assignments. A ranking obtained from a locally merged CSV therefore requires checking before it becomes a research claim.
+
+This study began with four assignments comparing lexical and neural classifiers. Their language-pair descriptions were inconsistent, and the merged CSV contained repeated texts. We ask: (RQ1) what provenance and cross-partition overlap can be established; (RQ2) how do four fixed configurations perform when identical cleaned inputs are kept together; and (RQ3) does a fixed-test removal experiment support attributing a protocol-level score difference to overlap?
+
+Our contributions are a preprocessing-aware audit of the inherited corpus, a verifiable five-seed comparison with common partitions, and a fixed-test sensitivity analysis distinguishing overlap detection from its measured performance effect. These are findings about one project-derived corpus, not a new architecture or an official benchmark result.
+
+\section{Related Work}
+SentiMix systems have investigated fine-tuned language models, feature engineering, and bag-of-words representations \citep{bhange2020hinglishnlp,advani2020c1,gopalan2020reed}. Comparing lexical and contextual approaches alone is consequently not novel. BERT provides pretrained contextual representations \citep{devlin2019bert}, and multilingual BERT has been investigated for cross-lingual behavior \citep{pires2019multilingual}; these findings do not imply that every fine-tuning configuration dominates on every derived corpus. Our scores are not directly comparable to shared-task rankings because the data and partitions differ.
+
+Deduplication has also been studied in language-model training \citep{lee2022deduplicating}, but those effects cannot quantify leakage in this supervised setting. We examine the local preprocessing boundary and a fixed-test intervention instead. Reporting multiple runs follows evidence about variation in neural NLP experiments \citep{reimers2017reporting}. Statistical test selection must reflect the design \citep{dror2018guide}; we use a corrected resampling approximation \citep{nadeau2003inference} and Holm adjustment \citep{holm1979simple}, qualified for overlapping grouped holdouts and only five seeds.
+
+\section{Corpus and Provenance}
+The original CSV contains 15,131 rows and the merged file 18,631. Exact raw identity means Unicode NFC normalization and removal of surrounding whitespace. Every original exact text occurs in the merged file. The latter contains 15,418 unique strings: 3,500 added rows introduce only 287 new unique strings. There are 3,213 repeated occurrences (17.24\%), with consistent labels within exact-text groups. Retaining one occurrence per exact text gives 4,555 negative, 5,734 neutral, and 5,129 positive examples.
+
+A provenance check used a pinned revision of the third-party mirror \texttt{RTT1/SentiMix}.\footnote{Revision \texttt{205f0391fc1f10320ec3c10708eaa27e88db04c7}. \url{https://huggingface.co/datasets/RTT1/SentiMix}} Joining token lines with spaces yields 20,000 mirror records. Exactly 15,103 local rows match mirror texts and labels; the remaining 3,528 rows comprise 315 unique strings. This supports a largely Hinglish source, but does not authenticate the mirror as an organizer release or establish the complete acquisition history. The unmatched material's origin remains unresolved. Despite earlier Urdu--English framing, there is no validated Urdu--English evaluation set. Our project-derived partitions are not official SentiMix partitions, and redistribution rights remain unresolved.
+
+\section{Methods}
+\subsection{Preprocessing and grouped partitions}
+Baseline cleaning normalizes Unicode, removes URLs and mentions, retains hashtag words, lowercases, filters punctuation, and collapses whitespace. Word characters, the Arabic Unicode block, and exclamation and question marks survive filtering. Emojis are not converted to descriptions. TF--IDF tokenization may further remove punctuation and single-character tokens: cleaned-string grouping is a safeguard, not proof of separation of every possible feature-equivalent input.
+
+Raw deduplication leaves 15,141 distinct cleaned strings among 15,418 examples. Ninety-four cleaned groups have conflicting labels. These collisions may reflect distinctions removed by preprocessing and cannot automatically be called annotation errors. We retain their examples together.
+
+For seeds 17, 42, 123, 2025, and 2026, cleaned strings are hashed into group identifiers. The first fold of shuffled 10-fold stratified group splitting supplies test data; the first fold of shuffled 9-fold stratified group splitting on the remainder supplies validation. Proportions approximate 80/10/10, with 1,538--1,545 test examples. All models share indices within a seed. Assertions check zero cleaned-string overlap between every pair of partitions. This does not address near-duplicates, shared authors, or paraphrases. The five holdouts overlap with one another.
+
+\subsection{Models}
+\textbf{Word LR} uses unigram/bigram TF--IDF capped at 5,000 features and logistic regression with $C=1$, balanced class weights, and at most 500 iterations. \textbf{Word + character LR} adds character-within-word 3--5-grams, capped at 30,000 features with minimum document frequency two. All vocabulary and inverse-document-frequency estimates use training data only.
+
+\textbf{BiLSTM} uses a training-only vocabulary of at most 10,000 words (minimum frequency two), plus padding and unknown tokens. Random 100-dimensional embeddings feed two bidirectional layers with 128 hidden units per direction and dropout 0.3. Packed sequences and the final forward/backward states support classification. Inputs are capped at 60 whitespace tokens. Adam uses learning rate $10^{-3}$, weight decay $10^{-5}$, batch size 64, and at most five epochs.
+
+\textbf{mBERT} fine-tunes all parameters of \texttt{bert-base-multilingual-cased} on raw text, capped at 60 subword tokens including special tokens. AdamW uses learning rate $2\times10^{-5}$, default weight decay 0.01, batch size 16, and at most three epochs, without warmup or a scheduler. The pretrained revision was not pinned in the original run.
+
+Validation macro-F1 selects neural checkpoints with patience two. Both neural classifiers use unweighted cross-entropy, whereas logistic regression uses balanced class weights. The logistic-regression iteration limit is an optimizer setting, not a number of neural training epochs. Seeds jointly vary partitions and initialization. Configurations were fixed for these runs without systematic hyperparameter search. They share partitions, but not preprocessing, token units, optimization, or equivalent compute budgets; this is a pipeline comparison, not an estimate of intrinsic architecture superiority. Neural runs used a Tesla T4. Archived versions are Python 3.13.18, PyTorch 2.14.1+cu130, Transformers 4.57.1, and scikit-learn 1.6.1. Timings include differing setup operations and do not support efficiency claims.
+
+\subsection{Verification and statistical analysis}
+Macro-F1 over three classes is primary; accuracy is secondary. We report means and sample SDs over all five seeds. Archive checks cover integrity, cumulative-copy consistency, input/script hashes, common indices, and group separation. Metrics and confusion matrices were recomputed from all 20 prediction sets. This verifies saved evaluation artifacts, not independent retraining. Neural checkpoints and complete mBERT per-epoch validation scores were not exported; checkpoint selection cannot be independently reconstructed from those exported trajectories.
+
+Analysis is exploratory and post hoc. Let $d_s$ be a paired macro-F1 difference, $S_d^2$ its sample variance, and $r$ the mean test/training size ratio. Following corrected resampling \citep{nadeau2003inference}, we use
+\[
+\widehat{\mathrm{SE}}(\bar d)=\sqrt{(1/5+r)S_d^2},\qquad t=\bar d/\widehat{\mathrm{SE}}(\bar d).
+\]
+Two-sided probabilities use four degrees of freedom; Holm correction covers all six comparisons. Training size alone, excluding validation, defines the ratio. Calibration is approximate for grouped stratification and nonlinear macro-F1. Reported 95\% intervals are marginal corrected-$t$ intervals, not multiplicity-adjusted simultaneous intervals.
+
+Supplementary paired bootstrap intervals resample whole cleaned test groups jointly across models within each seed (5,000 replicates). These condition on fitted models and a fixed split, not retraining uncertainty. Repeated test observations are not pooled as independent samples. With only five seeds, non-rejection is not evidence of equivalence.
+
+\section{Results}
+\subsection{Overlap audit}
+The reconstructed seed-42 row split gives 14,904 training and 1,864 test rows. Of the test rows, 376 share exact raw text with training; after baseline cleaning, 430 share a training string. Raw deduplication followed by ordinary row splitting still leaves 54, 52, 41, 39, and 40 cleaned test inputs seen in training across the five seeds. Grouped splitting eliminates this measured overlap without presuming its performance effect.
+
+\subsection{Common-partition comparison}
+\begin{table}[ht]\centering
+\caption{Grouped evaluation, mean $\pm$ sample SD over five seeds. SD is not a confidence interval.}\label{tab:main}
+\input{analysis/model_table.tex}\end{table}
+Word + character LR has the highest mean macro-F1 (Table~\ref{tab:main}). mBERT has the greatest observed SD and the highest individual score on seed 42, illustrating why a favorable run is insufficient (Figure~\ref{fig:seeds}).
+\begin{figure}[ht]\centering
+\includegraphics[width=.83\linewidth]{figures/seed_scores.pdf}
+\caption{Colored points: individual seeds. Black diamonds and bars: means and sample SDs.}\label{fig:seeds}\end{figure}
+\begin{table}[ht]\centering\small
+\caption{Exploratory corrected paired comparisons. Differences and marginal 95\% intervals are macro-F1 percentage points; positive favors the first model.}\label{tab:tests}
+\input{analysis/comparison_table.tex}\end{table}
+The word--character advantage over mBERT is 0.93 points, with an interval spanning zero and adjusted $p=0.6014$. Neither superiority nor equivalence is established. Only word--character LR versus BiLSTM passes the adjusted 0.05 threshold under this approximate procedure: 2.60 points, marginal interval [1.73, 3.47], adjusted $p=0.0069$. This concerns these configurations and this corpus, not entire model families. Word-only LR exceeding BiLSTM in all five runs is insufficient for an adjusted claim under this test.
+
+\subsection{Training-budget interpretation}
+\begin{table}[ht]\centering
+\caption{Validation-selected epochs from archived completion records. Selecting the final allowed epoch flags unresolved budget sensitivity, not proof of undertraining.}\label{tab:epochs}
+\input{analysis/epoch_table.tex}\end{table}
+Archived checkpoint selections are shown in Table~\ref{tab:epochs}. BiLSTM selects epoch five in two of five runs, and mBERT selects epoch three in one. In the BiLSTM seed-17 log, validation macro-F1 increases from 0.5501 at epoch one to 0.6101 at epoch five. Thus, the available records do not establish convergence for every neural run. The other runs select earlier checkpoints, but this also does not demonstrate that longer training or a different schedule would be ineffective. Complete per-epoch mBERT validation trajectories are unavailable.
+
+Consequently, limited training, sequence truncation, class weighting, preprocessing, and optimizer choices remain possible contributors to the observed ranking. Their individual effects are not identified by the present experiments. Sparse lexical classifiers and pretrained neural models optimize different representations and objectives; a lexical baseline having the higher observed mean is not by itself inconsistent with either model's design. The empirical claim is restricted to the tested pipelines: word--character LR has the highest observed mean, while the adjusted comparison does not establish an advantage over mBERT. We do not interpret the scores as a comparison of fully tuned models or an equal-compute experiment.
+
+\subsection{Fixed-test sensitivity}
+The legacy word-LR rerun scores 0.7039, versus its grouped mean of 0.6157. That contrast changes training content, test content, duplicate weights, and partitions simultaneously; it cannot identify leakage-induced inflation. We therefore retain all 1,864 legacy test rows and remove every training row whose cleaned text occurs in test. This removes 2,170 rows, leaving 12,734 and zero cleaned overlap. Validation does not tune this diagnostic classifier.
+
+Twenty deletion controls (seeds 0--19) instead remove non-overlapping training rows, preserving every overlapping row and matching the removal counts by class: 690 negative, 744 neutral, and 736 positive. The diagnostic word-LR implementation is fixed, including random state zero. Test labels are used for scoring, not choosing removals. This additional procedure was specified before executing its fits but remains a post-hoc diagnostic motivated by the earlier results.
+\begin{table}[ht]\centering
+\caption{Fixed legacy test set. Control SD describes deletion-seed variation, not independent test uncertainty.}\label{tab:fixed}
+\begin{tabular}{lrr}\toprule Training condition & Training rows & Macro-F1\\\midrule
+Original & 14,904 & 0.7039\\
+Remove test-overlapping inputs & 12,734 & 0.6995\\
+Matched non-overlap deletion (20) & 12,734 & $0.7023\pm0.0049$\\
+\bottomrule\end{tabular}\end{table}
+Overlap removal reduces macro-F1 by only 0.0044. Its score lies inside the control range, 0.6936--0.7125. This does not establish zero leakage effect: controls remove different lexical content, and the fixed test still weights repeated rows. It shows why the much larger between-protocol gap is not the effect measured by this intervention. The sensitivity result is restricted to this fixed test set and word-based classifier.
+
+\subsection{Class-level behavior}
+\begin{table}[ht]\centering
+\caption{Per-class F1 averaged across grouped runs.}
+\input{analysis/class_table.tex}\end{table}
+Neutral has the lowest mean F1 for every model. Word--character LR and mBERT have nearly identical neutral averages but different positive/negative profiles. Without blinded linguistic error annotation, these patterns cannot be attributed to sarcasm, negation, transliteration, or language switching.
+
+\section{Discussion and Limitations}
+Inherited projects benefit from establishing source lineage, checking identity before and after preprocessing, fitting representations only after splitting, and preserving predictions with manifests. A fixed-test diagnostic helps avoid unsupported causal explanations when evaluation protocols produce different scores. Here, substantial measured overlap coexists with a small observed change under one removal intervention.
+
+The word--character baseline is competitive within the tested settings, but these results do not show that transformers are unnecessary or that context truncation caused mBERT's ranking. Training budget and context length were not experimentally varied. Likewise, character features' aggregate results do not identify which linguistic phenomena they capture.
+
+This single-corpus study lacks an independent external test corpus and complete provenance. Grouping covers identical cleaned strings only, and conflicting-label groups were not manually adjudicated. Five seeds jointly vary partitions and initialization; inferential correction is approximate and exploratory. Limited tuning and unequal preprocessing constrain model-family claims. The fixed-test analysis uses one model and split; class/size matching does not remove lexical-content confounds. Missing exported checkpoints and validation trajectories, an unpinned pretrained revision, and GPU nondeterminism limit exact retraining reproducibility. No energy, deployment, or fairness claims are supported.
+
+\section{Ethics and Reproducibility}
+Social-media content may include personal information and offensive language. We report aggregates without reproducing posts. The accompanying artifact excludes raw posts and source-mirror files because their redistribution rights are unverified. It provides prediction labels, opaque group identifiers, analysis code, and aggregate outputs; it does not grant rights to the underlying posts. The work does not validate sentiment models for consequential decisions about individuals.
+
+The accompanying supplementary artifact contains verification and analysis scripts, prediction-derived statistics, generated tables, figures, and checksums. Corpus-dependent verification requires the original input. Statistical summaries can be recomputed from verified predictions; full retraining requires the corpus and documented environment. AI-assisted tools (Codex and Antigravity) supported code development, analysis implementation, and manuscript drafting. Reported numerical findings were computed from saved experimental artifacts rather than generated as illustrative results. The author takes responsibility for the reported work; AI tools are not authors.
+
+\section{Conclusion}
+Raw deduplication did not prevent repeated cleaned inputs from crossing partitions. Grouped evaluation supported a verifiable five-seed comparison: word--character LR had the highest mean macro-F1, but no established advantage over mBERT under the exploratory corrected analysis. A fixed-test intervention showed why overlap detection and score attribution must be separated. The contribution is a reproducibility case study and reusable audit procedure with explicit limits on provenance and generalization.
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage\appendix
+\section{Run-Level Results}
+\begin{table}[ht]\centering
+\caption{Test macro-F1 for every grouped run.}
+\input{analysis/seed_table.tex}\end{table}
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{figures/confusion_matrices.pdf}
+\caption{Mean row-normalized confusion matrices across runs, in negative, neutral, positive order. Rates are averaged within runs, not pooled as independent counts.}\end{figure}
+Supplementary CSV/JSON files provide all six corrected comparisons, all 30 within-seed paired bootstrap intervals, per-class metrics, partition sizes, and 22 fixed-test conditions. Bootstrap seeds are $26012026+s$ for split seed $s$. The artifact manifest identifies input and training-script SHA-256 hashes; these establish file consistency, not source authenticity.
+\end{document}
