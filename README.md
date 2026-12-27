@@ -3,7 +3,7 @@
 **Beyond Raw Deduplication: A Provenance and Evaluation Audit of a Project-Derived Hinglish Sentiment Corpus**  
 Jalal Ur Rahman — Independent Researcher, Pakistan
 
-[Read the public preprint](https://doi.org/10.5281/zenodo.25676672) · [PDF](publication/paper.pdf) · [Reproduction instructions](publication/README.md)
+[Read the public preprint](https://doi.org/10.5281/zenodo.25676672) · [Archived software and results](https://doi.org/10.5281/zenodo.25677959) · [PDF](publication/paper.pdf) · [Reproduction instructions](publication/README.md)
 
 This repository extends a university assignment project with a corpus provenance audit, preprocessing-aware grouped evaluation, and statistical analysis. The historical repository name refers to Urdu-English; the audited corpus is largely consistent with a **Hinglish (Hindi-English)** source. There is no validated Urdu-English test set. These are project-derived splits, not official SentiMix benchmark results.
 
@@ -56,3 +56,5 @@ The current branch no longer tracks the two original dataset CSVs. They were com
 Jalal Ur Rahman. Beyond Raw Deduplication: A Provenance and Evaluation Audit of a Project-Derived Hinglish Sentiment Corpus. Preprint, 2026. https://doi.org/10.5281/zenodo.25676672
 
 Contact: jalalurrahman620@gmail.com
+
+The versioned software artifact is archived at https://doi.org/10.5281/zenodo.25677959 and linked to the preprint as a supplement.
